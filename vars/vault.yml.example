@@ -1,0 +1,7 @@
+---
+# Copier ce fichier en vars/vault.yml, remplacer les valeurs,
+# puis le chiffrer avec Ansible Vault :
+#   ansible-vault encrypt vars/vault.yml
+# Ne jamais committer de mot de passe en clair.
+vault_mysql_password: "CHANGE_ME"
+vault_mysql_root_password: "CHANGE_ME"
