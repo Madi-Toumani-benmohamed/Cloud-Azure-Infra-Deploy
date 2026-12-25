@@ -1,6 +1,7 @@
 ---
 mysql_user: "admin"
-mysql_password: "secret"
+mysql_password: "{{ vault_mysql_password }}"
 mysql_dbname: "blog"
 db_host:  "{{ groups['db'] }}"
 webserver_host: "{{ groups['web'] }}"
+root_password: "{{ vault_mysql_root_password }}"

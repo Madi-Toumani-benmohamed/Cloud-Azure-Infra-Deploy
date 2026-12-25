@@ -3,7 +3,9 @@
 
 - hosts: web
   become: true
-  vars_files: vars/main.yml
+  vars_files:
+    - vars/main.yml
+    - vars/vault.yml
 
   tasks:
   - name: install apache and php last version
@@ -47,9 +49,9 @@
 
 - hosts: db
   become: true
-  vars_files: vars/main.yml
-  vars:
-    root_password: "my_secret_password"
+  vars_files:
+    - vars/main.yml
+    - vars/vault.yml
 
   tasks:
   - name: install mysql

@@ -23,3 +23,12 @@ Prérequis
 
     Clé SSH :
         Générer une clé SSH pour l'accès aux VMs Azure depuis Ansible.
+
+## Configuration des secrets
+
+Aucun mot de passe ne doit être committé en clair dans ce dépôt.
+
+- **Terraform** : le mot de passe administrateur de la base Azure est lu depuis la variable sensible `db_admin_password`, sans valeur par défaut. La fournir par l'environnement, par exemple `TF_VAR_db_admin_password` (ou un fichier `*.tfvars` local, ignoré par Git).
+- **Ansible** : les mots de passe MySQL (`mysql_password`, `root_password` dans `vars/main.yml`) référencent des variables Vault. Créer `vars/vault.yml` à partir de `vars/vault.yml.example`, y mettre les vraies valeurs, le chiffrer avec `ansible-vault encrypt vars/vault.yml`, puis lancer le playbook avec `--ask-vault-pass`.
+
+Les anciens mots de passe présents dans l'historique Git doivent être considérés comme exposés : les changer (rotation) s'ils sont encore utilisés quelque part.
